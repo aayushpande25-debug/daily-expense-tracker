@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Expense Tracker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            width: 400px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        h2 {
+            text-align: center;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        table {
+            width: 100%;
+            margin-top: 10px;
+            border-collapse: collapse;
+        }
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+        th, td {
+            padding: 8px;
+            text-align: center;
+        }
+        .total {
+            font-weight: bold;
+            margin-top: 10px;
+            text-align: right;
+        }
+        .delete-btn {
+            background-color: red;
+            color: white;
+            border: none;
+            padding: 4px 6px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Daily Expense Tracker</h2>
+    
+    <input type="date" id="date">
+    <input type="text" id="description" placeholder="Expense Description">
+    <input type="number" id="amount" placeholder="Amount">
+    <select id="category">
+        <option value="Food">Food</option>
+        <option value="Travel">Travel</option>
+        <option value="Shopping">Shopping</option>
+        <option value="Bills">Bills</option>
+        <option value="Other">Other</option>
+    </select>
+    <button onclick="addExpense()">Add Expense</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="expense-list"></tbody>
+    </table>
+
+    <div class="total">Total: ₹<span id="total">0</span></div>
+</div>
+
+<script>
+    let totalAmount = 0;
+
+    function addExpense() {
+        const date = document.getElementById("date").value;
+        const description = document.getElementById("description").value;
+        const amount = parseFloat(document.getElementById("amount").value);
+        const category = document.getElementById("category").value;
+
+        if (!date || !description || isNaN(amount)) {
+            alert("Please fill all fields correctly!");
+            return;
+        }
+
+        const table = document.getElementById("expense-list");
+        const row = table.insertRow();
+
+        row.insertCell(0).innerText = date;
+        row.insertCell(1).innerText = description;
+        row.insertCell(2).innerText = category;
+        row.insertCell(3).innerText = amount;
+
+        const actionCell = row.insertCell(4);
+        const deleteBtn = document.createElement("button");
+        deleteBtn.innerText = "Delete";
+        deleteBtn.className = "delete-btn";
+        deleteBtn.onclick = function () {
+            totalAmount -= amount;
+            document.getElementById("total").innerText = totalAmount.toFixed(2);
+            row.remove();
+        };
+        actionCell.appendChild(deleteBtn);
+
+        totalAmount += amount;
+        document.getElementById("total").innerText = totalAmount.toFixed(2);
+
+        document.getElementById("date").value = "";
+        document.getElementById("description").value = "";
+        document.getElementById("amount").value = "";
+    }
+</script>
+
+</body>
+</html>
